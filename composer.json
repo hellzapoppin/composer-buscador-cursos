@@ -1,0 +1,49 @@
+{
+  "name": "josel/buscador-cursos",
+  "description": "Projeto que busca cursos no site da Alura",
+  "type": "library",
+  "authors": [
+    {
+      "name": "José Leonardo",
+      "email": "joseleonardomcs@gmail.com"
+    }
+  ],
+  "require": {
+    "guzzlehttp/guzzle": "^7.13",
+    "symfony/dom-crawler": "^8.1.1",
+    "symfony/css-selector": "^8.1"
+  },
+  "autoload": {
+    "classmap": [
+      "./Teste.php"
+    ],
+    "files": [
+      "./functions.php"
+    ],
+    "psr-4": {
+      "Alura\\BuscadorDeCursos\\": "src/"
+    }
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^13.2",
+    "composer": "*",
+    "squizlabs/php_codesniffer": "*",
+    "phan/phan": "^6.0"
+  },
+  "scripts": {
+    "test": "phpunit tests\\TestBuscador.php",
+    "cs": "phpcs --standard=PSR12 src/",
+    "phan": "phan --allow-polyfill-parser",
+    "check": [
+      "@phan",
+      "@cs",
+      "@test"
+    ],
+    "post-update-cmd": [
+      "@test"
+    ]
+  },
+  "scripts-descriptions": {
+    "check": "Roda as verificações do cdigo: PHAN, PHPCS e PHPUnit"
+  }
+}
